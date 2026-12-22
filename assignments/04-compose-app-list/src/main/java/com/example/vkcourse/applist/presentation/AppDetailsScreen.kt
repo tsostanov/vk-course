@@ -36,6 +36,9 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -98,6 +101,7 @@ fun AppDetailsScreen(
         isInWishlist = content.isInWishlist,
         onWishlistClick = viewModel::toggleWishlist,
         wishlistError = content.wishlistError,
+        screenshotUrls = details.screenshotUrls,
     )
 }
 
@@ -112,7 +116,10 @@ private fun AppDetailsContent(
     isInWishlist: Boolean = false,
     onWishlistClick: () -> Unit = {},
     wishlistError: Boolean = false,
+    screenshotUrls: List<String> = emptyList(),
 ) {
+    var selectedScreenshotIndex by rememberSaveable(app.id, screenshotUrls) { mutableIntStateOf(-1) }
+
     Scaffold(
         modifier = Modifier.fillMaxSize(),
         containerColor = MaterialTheme.colorScheme.background,
@@ -136,6 +143,9 @@ private fun AppDetailsContent(
             }
             InstallButton(installState, onInstallClick)
             Spacer(Modifier.height(24.dp))
+            if (screenshotUrls.isNotEmpty()) {
+                ScreenshotThumbnails(screenshotUrls) { selectedScreenshotIndex = it }
+            }
             Text(
                 text = stringResource(R.string.app_details_description),
                 style = MaterialTheme.typography.titleLarge,
@@ -162,6 +172,17 @@ private fun AppDetailsContent(
             )
             Spacer(Modifier.height(24.dp))
         }
+    }
+
+    val screenshotUrl = screenshotUrls.getOrNull(selectedScreenshotIndex)
+    if (screenshotUrl != null) {
+        ScreenshotViewer(
+            screenshotUrl = screenshotUrl,
+            selectedIndex = selectedScreenshotIndex,
+            screenshotCount = screenshotUrls.size,
+            onSelect = { selectedScreenshotIndex = it },
+            onClose = { selectedScreenshotIndex = -1 },
+        )
     }
 }
 

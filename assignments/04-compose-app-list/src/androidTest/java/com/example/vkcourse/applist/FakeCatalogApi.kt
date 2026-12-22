@@ -7,7 +7,9 @@ import java.io.IOException
 import kotlinx.coroutines.delay
 
 // Данные только для UI-тестов: приложение использует настоящий Retrofit API.
-class FakeCatalogApi : CatalogApi {
+class FakeCatalogApi(
+    private val screenshotUrlsByApp: Map<String, List<String>> = emptyMap(),
+) : CatalogApi {
     var failNextRequest = false
     var returnEmptyCatalog = false
     var failNextDetailsRequest = false
@@ -47,7 +49,7 @@ class FakeCatalogApi : CatalogApi {
         val app = getCatalog().first { it.id == id }
         return AppDetailsDto(
             app.id, app.name, "VK", app.category, 12, 10.0, app.iconUrl,
-            emptyList(), app.description,
+            screenshotUrlsByApp[id].orEmpty(), app.description,
         )
     }
     override suspend fun getCatalogAppDetails(id: String) = getAppDetails(id)

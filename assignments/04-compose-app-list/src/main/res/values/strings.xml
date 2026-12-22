@@ -15,6 +15,13 @@
     <string name="wishlist_not_added">Не в Wishlist</string>
     <string name="wishlist_update_error">Не удалось изменить Wishlist. Нажмите на сердечко ещё раз.</string>
     <string name="app_details_description">Описание</string>
+    <string name="app_screenshots">Снимки экрана</string>
+    <string name="screenshot_number">Снимок %1$d</string>
+    <string name="screenshot_counter">%1$d из %2$d</string>
+    <string name="screenshot_previous">Предыдущий</string>
+    <string name="screenshot_next">Следующий</string>
+    <string name="screenshot_close">Закрыть</string>
+    <string name="screenshot_load_error">Не удалось загрузить снимок.</string>
     <string name="showcase_title">Витрина</string>
     <string name="catalog_info_description">Информация о каталоге</string>
     <string name="catalog_info_message">Каталог приложений загружается с сервера.</string>
